@@ -1,0 +1,52 @@
+name: Quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Typecheck and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Typecheck all implemented workspaces
+        run: pnpm typecheck
+      - name: Test all implemented workspaces
+        run: pnpm test
+
+  repository-integrity:
+    name: Repository integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON manifests
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path('.').rglob('*.json'):
+              if any(part in {'node_modules', '.git'} for part in path.parts):
+                  continue
+              json.loads(path.read_text(encoding='utf-8'))
+              print(f'valid JSON: {path}')
+          PY
+      - name: Check required project documents
+        run: |
+          test -s README.md
+          test -s CONTRIBUTING.md
+          test -s SECURITY.md
+          test -s docs/IMPLEMENTATION-STATUS.md
+          test -s docs/acceptance-tests.md
