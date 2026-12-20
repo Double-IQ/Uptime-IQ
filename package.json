@@ -9,14 +9,17 @@
     "pnpm": ">=9"
   },
   "scripts": {
-    "typecheck": "pnpm -r --if-present typecheck",
-    "test": "pnpm -r --if-present test",
-    "lint": "pnpm -r --if-present lint",
+    "build": "pnpm --filter @uptimeiq/api build && pnpm --filter @uptimeiq/monitoring-contracts build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint \"apps/api/src/**/*.ts\" \"packages/monitoring-contracts/src/**/*.ts\"",
+    "test": "pnpm -r test",
     "format:check": "prettier --check .",
     "format": "prettier --write ."
   },
   "devDependencies": {
+    "eslint": "^9.17.0",
     "prettier": "^3.4.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
   }
 }

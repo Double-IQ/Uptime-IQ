@@ -5,10 +5,11 @@
 Status convention for issue/PR tracking: **Not started · In progress · Blocked · In review · Done · Deferred**
 
 ## Gate 1 — Engineering foundation
+
 - [x] UIQ-001 Review foundation branch and confirm scope of PR #1.
 - [x] UIQ-002 Validate GitHub Actions on the proposed foundation baseline.
 - [x] UIQ-003 Commit pnpm lockfile and use frozen dependency installation.
-- [ ] UIQ-004 CI runs build, typecheck, unit tests, lint and formatting.
+- [x] UIQ-004 CI runs build, typecheck, unit tests, lint and formatting.
 - [ ] UIQ-005 Add dependency vulnerability and secret scanning.
 - [ ] UIQ-006 Establish database migration tooling and migration checks.
 - [ ] UIQ-007 Define environment separation and secrets-management approach.
@@ -18,6 +19,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 **Gate exit:** A clean environment builds and tests repeatably; staging deploy and rollback are demonstrated.
 
 ## Gate 2 — Identity and customer accounts
+
 - [ ] UIQ-010 Implement registration, login, logout and refresh/session lifecycle.
 - [ ] UIQ-011 Implement session revocation and secure password storage.
 - [ ] UIQ-012 Implement organisations and membership management.
@@ -29,6 +31,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 **Gate exit:** Two organisations cannot access each other's data, including through manipulated request parameters.
 
 ## Gate 3 — Working monitoring engine
+
 - [ ] UIQ-017 Define and migrate monitor schema.
 - [ ] UIQ-018 Implement HTTP/HTTPS monitor create, read, update, pause, resume and delete.
 - [ ] UIQ-019 Validate monitor configuration and target URLs.
@@ -46,6 +49,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 **Gate exit:** A customer adds a real website and sees automatically collected, timestamped results.
 
 ## Gate 4 — Incidents and notifications
+
 - [ ] UIQ-030 Define suspected, confirmed, regional and global outage states.
 - [ ] UIQ-031 Implement configurable independent-probe quorum and confirmation window.
 - [ ] UIQ-032 Ensure repeated checks from one probe do not count as independent votes.
@@ -62,6 +66,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 **Gate exit:** A controlled outage creates an accurate incident; recovery closes it; notifications are delivered without duplicate transitions.
 
 ## Gate 5 — Customer-facing product
+
 - [ ] UIQ-042 Build responsive customer dashboard.
 - [ ] UIQ-043 Display monitor status, uptime and latency history.
 - [ ] UIQ-044 Display incident timeline and probe confidence.
@@ -75,6 +80,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 **Gate exit:** A customer operates the service independently without administrative intervention.
 
 ## Gate 6 — Production hardening and launch
+
 - [ ] UIQ-051 Publish OpenAPI specification and contract tests.
 - [ ] UIQ-052 Add structured logs, request IDs and distributed tracing.
 - [ ] UIQ-053 Separate liveness and dependency-aware readiness checks.
@@ -93,6 +99,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 **Gate exit:** Reliability, security, capacity, recovery and operational readiness targets are demonstrated.
 
 ## Post-launch V1.1 — Monitoring expansion
+
 - [ ] UIQ-065 Add DNS monitoring.
 - [ ] UIQ-066 Add TCP monitoring.
 - [ ] UIQ-067 Add TLS certificate expiry monitoring.
@@ -101,6 +108,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 - [ ] UIQ-070 Add smart incident grouping and root-cause hints.
 
 ## Post-launch V1.2 — Agents
+
 - [ ] UIQ-071 Define secure agent enrolment and revocation.
 - [ ] UIQ-072 Implement Linux server agent.
 - [ ] UIQ-073 Implement Windows server agent.
@@ -109,6 +117,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 - [ ] UIQ-076 Verify agent commands are typed and allow-listed; prohibit arbitrary shell execution.
 
 ## Post-launch V1.3 / V2 — Expansion
+
 - [ ] UIQ-077 Add selected database monitoring integrations.
 - [ ] UIQ-078 Add selected network-device monitoring integrations.
 - [ ] UIQ-079 Add monitor dependency mapping.
@@ -121,8 +130,8 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 
 ## Progress evidence log
 
-| Date | Task ID / Gate | Status | Evidence (PR, issue, test, deployment) | Blocker / Notes |
-|---|---|---|---|---|
-| 2026-12-20 | UIQ-001 / Gate 1 | Done | PR #1 reviewed and merged: https://github.com/Double-IQ/Uptime-IQ/pull/1 | Existing foundation retained; two newer production-plan documents on main were preserved. |
-| 2026-12-20 | UIQ-002 / Gate 1 | Done | GitHub Actions run 50661799291 | Typecheck, tests and repository-integrity jobs passed on PR head. |
-| 2026-12-20 | UIQ-003 / Gate 1 | Done (PR validation) | PR #2: https://github.com/Double-IQ/Uptime-IQ/pull/2; bootstrap run 50664086436 passed; clean frozen-install run 50664088256 passed, including tracked/non-empty lockfile and unchanged-lockfile checks. | Verified on the PR merge checkout; confirm again on main after PR integration. |
+| Date       | Task ID / Gate   | Status               | Evidence (PR, issue, test, deployment)                                                                                                                                                                   | Blocker / Notes                                                                           |
+| ---------- | ---------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 2026-12-20 | UIQ-001 / Gate 1 | Done                 | PR #1 reviewed and merged: https://github.com/Double-IQ/Uptime-IQ/pull/1                                                                                                                                 | Existing foundation retained; two newer production-plan documents on main were preserved. |
+| 2026-12-20 | UIQ-002 / Gate 1 | Done                 | GitHub Actions run 50661799291                                                                                                                                                                           | Typecheck, tests and repository-integrity jobs passed on PR head.                         |
+| 2026-12-20 | UIQ-003 / Gate 1 | Done (PR validation) | PR #2: https://github.com/Double-IQ/Uptime-IQ/pull/2; bootstrap run 50664086436 passed; clean frozen-install run 50664088256 passed, including tracked/non-empty lockfile and unchanged-lockfile checks. | Verified on the PR merge checkout; confirm again on main after PR integration.            |

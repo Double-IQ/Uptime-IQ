@@ -20,27 +20,27 @@ UptimeIQ is a cloud-hosted, multi-tenant monitoring platform for websites, APIs,
 
 The intended system is a TypeScript web/API platform with Go-based monitoring components:
 
-| Component | Intended responsibility |
-| --- | --- |
-| `apps/web` | Customer dashboard and installable PWA |
-| `apps/admin` | Internal operational administration |
-| `apps/status-page` | Public status pages |
-| `apps/api` | Versioned REST API and realtime updates |
-| `services/scheduler` | Due-monitor scheduling |
-| `services/dispatcher` | Durable check dispatch |
-| `services/workers` | Agentless check execution |
-| `services/incident-engine` | Multi-result verification, incident lifecycle |
-| `services/notification-engine` | Notification delivery and retry handling |
-| `services/analytics` | Aggregation and reporting |
-| `agents/server-agent` | Authenticated host metrics and health reporting |
-| `agents/regional-probe` | Independent regional availability probes |
-| `agents/network-probe` | Network and protocol checks |
-| `packages/monitoring-contracts` | Shared check/result/event contracts |
-| `packages/shared-types` | Shared domain types |
-| `packages/validation` | Shared input validation |
-| `packages/api-client` | Typed API client |
-| `packages/ui` | Shared interface components |
-| `infrastructure` | Docker, Terraform and operational configuration |
+| Component                       | Intended responsibility                         |
+| ------------------------------- | ----------------------------------------------- |
+| `apps/web`                      | Customer dashboard and installable PWA          |
+| `apps/admin`                    | Internal operational administration             |
+| `apps/status-page`              | Public status pages                             |
+| `apps/api`                      | Versioned REST API and realtime updates         |
+| `services/scheduler`            | Due-monitor scheduling                          |
+| `services/dispatcher`           | Durable check dispatch                          |
+| `services/workers`              | Agentless check execution                       |
+| `services/incident-engine`      | Multi-result verification, incident lifecycle   |
+| `services/notification-engine`  | Notification delivery and retry handling        |
+| `services/analytics`            | Aggregation and reporting                       |
+| `agents/server-agent`           | Authenticated host metrics and health reporting |
+| `agents/regional-probe`         | Independent regional availability probes        |
+| `agents/network-probe`          | Network and protocol checks                     |
+| `packages/monitoring-contracts` | Shared check/result/event contracts             |
+| `packages/shared-types`         | Shared domain types                             |
+| `packages/validation`           | Shared input validation                         |
+| `packages/api-client`           | Typed API client                                |
+| `packages/ui`                   | Shared interface components                     |
+| `infrastructure`                | Docker, Terraform and operational configuration |
 
 ### Technology direction
 

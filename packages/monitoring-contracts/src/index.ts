@@ -13,11 +13,7 @@ export type MonitorKind =
   | "cloud";
 
 export type CheckOutcome =
-  | "success"
-  | "failure"
-  | "timeout"
-  | "configuration_error"
-  | "probe_error";
+  "success" | "failure" | "timeout" | "configuration_error" | "probe_error";
 
 export interface CheckJob {
   schemaVersion: typeof MONITORING_CONTRACT_VERSION;
@@ -73,5 +69,7 @@ export function isIsoDateTime(value: string): boolean {
 }
 
 export function isValidTimeout(timeoutMs: number): boolean {
-  return Number.isInteger(timeoutMs) && timeoutMs >= 100 && timeoutMs <= 120_000;
+  return (
+    Number.isInteger(timeoutMs) && timeoutMs >= 100 && timeoutMs <= 120_000
+  );
 }

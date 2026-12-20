@@ -9,6 +9,7 @@
 Keep the existing architectural direction, reduce the first release to a complete HTTP/HTTPS monitoring product, and prioritise the monitoring execution engine over a broad feature set or a polished dashboard.
 
 The fastest credible route to production is a focused product that:
+
 - Executes real scheduled checks.
 - Stores trustworthy, timestamped results.
 - Verifies outages and recovery using independent probes.
@@ -35,6 +36,7 @@ Preserve multi-probe outage verification, explicit tenant isolation, SSRF protec
 Deliver a complete, dependable HTTP/HTTPS monitoring service before expanding into other monitor types.
 
 V1 should include:
+
 - Registration, authentication, organisations, memberships and roles.
 - Tenant-scoped authorisation and security audit events.
 - HTTP/HTTPS monitor create, edit, pause, resume and delete.
@@ -49,6 +51,7 @@ V1 should include:
 ## 4. Delivery gates and exit criteria
 
 ### Gate 1 — Engineering foundation
+
 - Integrate and validate the existing foundation through the normal review process.
 - Commit a reproducible pnpm lockfile and use frozen dependency installation.
 - Establish database migrations, environment configuration and secrets handling.
@@ -58,6 +61,7 @@ V1 should include:
 **Exit:** A clean environment can be built and tested repeatedly; staging can be deployed and rolled back.
 
 ### Gate 2 — Identity and customer accounts
+
 - Registration, login, logout, refresh and session revocation.
 - Organisations, memberships, invitations and role-based permissions.
 - Enforced tenant isolation in application and persistence layers.
@@ -67,6 +71,7 @@ V1 should include:
 **Exit:** Two separate organisations cannot access each other's data, including by manipulating IDs, paths, headers or query parameters.
 
 ### Gate 3 — Working monitoring engine
+
 - Create, edit, pause, resume and delete HTTP/HTTPS monitors.
 - Durable scheduler and dispatch; unique check IDs and idempotent processing.
 - Bounded timeouts, retries, jitter and concurrency controls.
@@ -77,6 +82,7 @@ V1 should include:
 **Exit:** A customer can add a real website and see automatically collected, timestamped monitoring results.
 
 ### Gate 4 — Incidents and notifications
+
 - Configurable outage confirmation/quorum policy across independent probes.
 - Distinguish suspected, confirmed, regional and global outage states where applicable.
 - Incident open, acknowledge, resolve and append-only timeline.
@@ -87,6 +93,7 @@ V1 should include:
 **Exit:** A controlled outage creates an accurate incident; recovery closes it; notifications are delivered without duplicate incident transitions.
 
 ### Gate 5 — Customer-facing product
+
 - Responsive dashboard and installable PWA.
 - Monitor status, uptime, latency trends and historical check results.
 - Incident timeline, filters and clear probe-confidence indicators.
@@ -96,6 +103,7 @@ V1 should include:
 **Exit:** A customer can operate the service independently without administrative intervention.
 
 ### Gate 6 — Production hardening and launch
+
 - Load, soak, security and failure-injection tests.
 - Encrypted backups and a demonstrated restore procedure.
 - External monitoring of API, dashboard, scheduler, queues and probes.
@@ -108,24 +116,31 @@ V1 should include:
 ## 5. Technical improvements and design decisions
 
 ### Durable scheduling and execution
+
 Keep monitor schedules and authoritative state in PostgreSQL. Use NATS JetStream for durable dispatch/events. Every check needs a unique ID, bounded retry policy, timeout, jitter and trace correlation. Record missed or delayed checks; never silently lose scheduled work. Make consumers idempotent.
 
 ### Independent outage verification
+
 Begin with three independent probe locations where practical. Use configurable quorum and a short confirmation window. Repeated attempts from one probe must not count as independent evidence. Track probe health separately from target health and use a separate recovery threshold.
 
 ### SSRF and outbound safety
+
 Validate destinations at connection time, not only when a monitor is saved. Defend against loopback, private, link-local, IPv6 local, metadata endpoints, mixed DNS answers, DNS rebinding and redirects to prohibited destinations. Revalidate every redirect and resolved address. Keep sensitive headers and credentials out of queue payloads and logs.
 
 ### Versioned runtime contracts
+
 Use runtime schema validation in addition to TypeScript types. Add immutable result IDs, correlation IDs, attempt metadata and explicit error classification. Align incident signals with the result contract and define compatibility rules before services evolve independently.
 
 ### API production readiness
+
 Publish OpenAPI; standardise validation and error envelopes; use cursor pagination, request IDs, rate limits, structured logs and tracing. Separate liveness from readiness. Readiness should reflect the dependencies required by that service. Drain work gracefully during shutdown.
 
 ### Agent security
+
 Use short-lived, single-use enrolment credentials and revocable device identity. Use mutual TLS or an equivalent strong protocol, rotate credentials, send only typed allow-listed instructions and prohibit arbitrary shell execution.
 
 ### Operational observability
+
 Measure scheduler lag, queue age/depth, worker saturation, probe freshness, check completion rate, incident-processing delay and notification delivery. Alert on missing telemetry as well as explicit failures. Monitor UptimeIQ from outside its own hosting environment.
 
 ## 6. Engineering workflow and release controls
@@ -142,6 +157,7 @@ Measure scheduler lag, queue age/depth, worker saturation, probe freshness, chec
 ## 7. Initial reliability targets to agree
 
 The following are proposed starting targets, not current service guarantees. Confirm them against infrastructure cost and product expectations before launch:
+
 - API availability: 99.9% monthly.
 - Incident processing: under 30 seconds after outage confirmation.
 - Dashboard status propagation: under 5 seconds after a confirmed state change.
@@ -160,6 +176,7 @@ The following are proposed starting targets, not current service guarantees. Con
 ## 9. Production launch definition
 
 UptimeIQ should not be called production-ready until:
+
 1. A customer can register, create an organisation and add a real HTTP/HTTPS monitor.
 2. Checks execute automatically from independent probes and are stored with trustworthy timestamps and measurements.
 3. The product distinguishes target failure from probe failure and confirms recovery.
