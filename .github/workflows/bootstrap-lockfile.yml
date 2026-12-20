@@ -1,0 +1,57 @@
+name: Bootstrap pnpm lockfile
+
+on:
+  push:
+    branches:
+      - automation/gate-1-lockfile
+
+permissions:
+  contents: write
+
+jobs:
+  generate-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: automation/gate-1-lockfile
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Inspect package manager configuration
+        run: |
+          node --version
+          pnpm --version
+          pnpm config get lockfile
+          test -f package.json
+          test -f pnpm-workspace.yaml
+          find apps packages services -name package.json -print 2>/dev/null || true
+      - name: Generate lockfile from workspace manifests
+        run: |
+          pnpm install --lockfile-only --ignore-scripts --config.lockfile=true --reporter=append-only
+          if [ ! -s pnpm-lock.yaml ]; then
+            echo "::error::pnpm completed without producing a non-empty pnpm-lock.yaml"
+            echo "Repository files:"
+            find . -maxdepth 3 -type f -not -path './.git/*' | sort
+            exit 1
+          fi
+          echo "Generated lockfile:"
+          ls -lh pnpm-lock.yaml
+          head -n 12 pnpm-lock.yaml
+      - name: Commit generated lockfile when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          git ls-files --error-unmatch pnpm-lock.yaml >/dev/null
+          if git diff --cached --quiet -- pnpm-lock.yaml; then
+            echo "Lockfile already tracked and unchanged."
+          else
+            git commit -m "build: add reproducible pnpm lockfile [skip ci]"
+            git push origin HEAD:automation/gate-1-lockfile
+          fi
+          test -s pnpm-lock.yaml
+          git ls-files --error-unmatch pnpm-lock.yaml >/dev/null
