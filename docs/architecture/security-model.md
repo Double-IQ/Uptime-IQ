@@ -1,6 +1,7 @@
 # Security model
 
 ## Threat boundaries
+
 - Browser clients are untrusted.
 - Public target URLs and DNS records are untrusted.
 - Agents and probes are separate principals and may be compromised.
@@ -8,6 +9,7 @@
 - Tenant identifiers in requests are hints, not proof of access.
 
 ## Required controls
+
 1. Strong authentication, session revocation and MFA support.
 2. Organisation roles and least-privilege service identities.
 3. Tenant isolation in application and database layers.
@@ -20,4 +22,5 @@
 10. Backup encryption, restoration tests, dependency scanning and image scanning.
 
 ## Agent design
+
 Agents initiate outbound authenticated connections. Enrolment credentials are single-use and short-lived. Device credentials are revocable and rotated. The server sends only typed, allow-listed configuration. No arbitrary shell, executable upload, or unrestricted filesystem command channel is permitted.

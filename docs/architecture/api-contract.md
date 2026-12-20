@@ -3,6 +3,7 @@
 Base path: `/api/v1`. All endpoints require TLS. Authenticated endpoints derive the actor and active organisation from verified server-side session/token context.
 
 ## Identity
+
 - `POST /auth/register`
 - `POST /auth/login`
 - `POST /auth/logout`
@@ -11,6 +12,7 @@ Base path: `/api/v1`. All endpoints require TLS. Authenticated endpoints derive 
 - `POST /auth/mfa/verify`
 
 ## Monitors
+
 - `GET /monitors`
 - `POST /monitors`
 - `GET /monitors/{monitorId}`
@@ -21,12 +23,14 @@ Base path: `/api/v1`. All endpoints require TLS. Authenticated endpoints derive 
 - `GET /monitors/{monitorId}/checks`
 
 ## Incidents
+
 - `GET /incidents`
 - `GET /incidents/{incidentId}`
 - `POST /incidents/{incidentId}/acknowledge`
 - `POST /incidents/{incidentId}/resolve`
 
 ## Agents and probes
+
 - `POST /agents/enrol`
 - `POST /agents/{agentId}/heartbeat`
 - `POST /agents/{agentId}/metrics`
@@ -34,12 +38,14 @@ Base path: `/api/v1`. All endpoints require TLS. Authenticated endpoints derive 
 - `POST /probes/{probeId}/heartbeat`
 
 ## Notifications and status
+
 - `GET /notification-channels`
 - `POST /notification-channels`
 - `POST /notification-channels/{channelId}/test`
 - `GET /public/status/{slug}`
 
 ## API conventions
+
 - Use opaque IDs, cursor pagination and consistent error envelopes.
 - Validate request bodies, query parameters and path IDs.
 - Apply organisation-scoped authorisation to every tenant resource.

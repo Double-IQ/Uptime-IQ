@@ -2,16 +2,16 @@
 
 ## Monitor types
 
-| Type | Execution location | Initial checks |
-| --- | --- | --- |
-| HTTP/HTTPS | Public regional probes or authorised private probe | Reachability, status, TLS, latency, assertions |
-| DNS | Regional probes | Resolution, expected records, propagation |
-| TCP | Regional probes or private probe | Connection and latency |
-| Server | Installed host agent | CPU, memory, disk, uptime, configured services |
-| Database | Private/authorised worker | Authenticated lightweight health query |
-| Network | Regional/private network probe | Supported protocol and device health |
-| Heartbeat | API ingestion | Expected periodic signal and missed-heartbeat detection |
-| Cloud/application | Supported integration workers | Provider/API-specific health signals |
+| Type              | Execution location                                 | Initial checks                                          |
+| ----------------- | -------------------------------------------------- | ------------------------------------------------------- |
+| HTTP/HTTPS        | Public regional probes or authorised private probe | Reachability, status, TLS, latency, assertions          |
+| DNS               | Regional probes                                    | Resolution, expected records, propagation               |
+| TCP               | Regional probes or private probe                   | Connection and latency                                  |
+| Server            | Installed host agent                               | CPU, memory, disk, uptime, configured services          |
+| Database          | Private/authorised worker                          | Authenticated lightweight health query                  |
+| Network           | Regional/private network probe                     | Supported protocol and device health                    |
+| Heartbeat         | API ingestion                                      | Expected periodic signal and missed-heartbeat detection |
+| Cloud/application | Supported integration workers                      | Provider/API-specific health signals                    |
 
 ## Result contract
 
