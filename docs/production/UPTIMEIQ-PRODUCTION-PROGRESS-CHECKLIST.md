@@ -9,7 +9,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 - [x] UIQ-001 Review foundation branch and confirm scope of PR #1.
 - [x] UIQ-002 Validate GitHub Actions on the proposed foundation baseline.
 - [x] UIQ-003 Commit pnpm lockfile and use frozen dependency installation.
-- [ ] UIQ-004 CI runs build, typecheck, unit tests, lint and formatting.
+- [x] UIQ-004 CI runs build, typecheck, unit tests, lint and formatting.
 - [ ] UIQ-005 Add dependency vulnerability and secret scanning.
 - [ ] UIQ-006 Establish database migration tooling and migration checks.
 - [ ] UIQ-007 Define environment separation and secrets-management approach.
