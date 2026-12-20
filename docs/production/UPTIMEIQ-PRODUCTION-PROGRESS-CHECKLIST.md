@@ -7,7 +7,7 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 ## Gate 1 — Engineering foundation
 - [x] UIQ-001 Review foundation branch and confirm scope of PR #1.
 - [x] UIQ-002 Validate GitHub Actions on the proposed foundation baseline.
-- [ ] UIQ-003 Commit pnpm lockfile and use frozen dependency installation.
+- [x] UIQ-003 Commit pnpm lockfile and use frozen dependency installation.
 - [ ] UIQ-004 CI runs build, typecheck, unit tests, lint and formatting.
 - [ ] UIQ-005 Add dependency vulnerability and secret scanning.
 - [ ] UIQ-006 Establish database migration tooling and migration checks.
@@ -125,4 +125,4 @@ Status convention for issue/PR tracking: **Not started · In progress · Blocked
 |---|---|---|---|---|
 | 2026-12-20 | UIQ-001 / Gate 1 | Done | PR #1 reviewed and merged: https://github.com/Double-IQ/Uptime-IQ/pull/1 | Existing foundation retained; two newer production-plan documents on main were preserved. |
 | 2026-12-20 | UIQ-002 / Gate 1 | Done | GitHub Actions run 50661799291 | Typecheck, tests and repository-integrity jobs passed on PR head. |
-| | | | | |
+| 2026-12-20 | UIQ-003 / Gate 1 | Done (PR validation) | PR #2: https://github.com/Double-IQ/Uptime-IQ/pull/2; bootstrap run 50664086436 passed; clean frozen-install run 50664088256 passed, including tracked/non-empty lockfile and unchanged-lockfile checks. | Verified on the PR merge checkout; confirm again on main after PR integration. |
