@@ -15,13 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: automation/gate-1-lockfile
+          ref: ${{ github.ref }}
       - uses: pnpm/action-setup@v4
         with:
           version: 9.15.4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Inspect package manager configuration
         run: |
           node --version
@@ -52,7 +52,7 @@ jobs:
             echo "Lockfile already tracked and unchanged."
           else
             git commit -m "build: add reproducible pnpm lockfile [skip ci]"
-            git push origin HEAD:automation/gate-1-lockfile
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
           test -s pnpm-lock.yaml
           git ls-files --error-unmatch pnpm-lock.yaml >/dev/null
