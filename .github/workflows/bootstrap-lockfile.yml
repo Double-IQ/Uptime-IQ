@@ -1,0 +1,36 @@
+name: Bootstrap pnpm lockfile
+
+on:
+  push:
+    branches:
+      - automation/gate-1-lockfile
+
+permissions:
+  contents: write
+
+jobs:
+  generate-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: automation/gate-1-lockfile
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate lockfile from workspace manifests
+        run: pnpm install --lockfile-only --ignore-scripts
+      - name: Commit generated lockfile
+        run: |
+          if git diff --quiet -- pnpm-lock.yaml; then
+            echo "No lockfile changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          git commit -m "build: add reproducible pnpm lockfile [skip ci]"
+          git push origin HEAD:automation/gate-1-lockfile
