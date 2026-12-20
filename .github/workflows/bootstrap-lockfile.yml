@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - automation/gate-1-lockfile
+      - automation/gate-1-quality
 
 permissions:
   contents: write
