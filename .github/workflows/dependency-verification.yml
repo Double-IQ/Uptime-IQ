@@ -1,0 +1,45 @@
+name: Dependency verification
+
+on:
+  pull_request:
+    paths:
+      - "**/package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - ".github/workflows/dependency-verification.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "**/package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - ".github/workflows/dependency-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-install:
+    name: Clean frozen dependency install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - name: Verify committed lockfile
+        run: |
+          test -s pnpm-lock.yaml
+          git ls-files --error-unmatch pnpm-lock.yaml >/dev/null
+      - name: Install exact dependency graph
+        run: pnpm install --frozen-lockfile
+      - name: Ensure installation did not modify the lockfile
+        run: git diff --exit-code -- pnpm-lock.yaml
