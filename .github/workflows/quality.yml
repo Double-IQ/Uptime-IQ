@@ -9,6 +9,25 @@ permissions:
   contents: read
 
 jobs:
+  quality:
+    name: Typecheck and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Typecheck all implemented workspaces
+        run: pnpm typecheck
+      - name: Test all implemented workspaces
+        run: pnpm test
+
   repository-integrity:
     name: Repository integrity
     runs-on: ubuntu-latest
