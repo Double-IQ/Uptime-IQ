@@ -8,35 +8,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  format-security-workflow:
-    name: Format security workflow
-    if: github.event_name == 'push' && github.ref == 'refs/heads/automation/gate-1-security'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: automation/gate-1-security
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec prettier --write .github/workflows/security.yml
-      - name: Commit formatted workflow
-        run: |
-          if ! git diff --quiet -- .github/workflows/security.yml; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add .github/workflows/security.yml
-            git commit -m "style: format security workflow"
-            git push origin HEAD:automation/gate-1-security
-          fi
-
   dependency-audit:
     name: Dependency vulnerability audit
     runs-on: ubuntu-latest
