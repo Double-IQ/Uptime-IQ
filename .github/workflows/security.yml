@@ -63,5 +63,5 @@ jobs:
           docker run --rm \
             -v "$PWD:/repo" \
             -w /repo \
-            gitleaks/gitleaks:v8.30.1 \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 \
             git --redact --exit-code 1 --log-opts="--all" .
