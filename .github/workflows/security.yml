@@ -1,0 +1,67 @@
+name: Security scanning
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    name: Dependency vulnerability audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install exact dependency graph
+        run: pnpm install --frozen-lockfile
+      - name: Audit all dependency severities
+        shell: bash
+        run: |
+          set +e
+          pnpm audit --audit-level=low --json > audit-report.json
+          audit_status=$?
+          cat audit-report.json
+          if [ "$audit_status" -ne 0 ]; then
+            echo "::error::Dependency audit found one or more vulnerabilities, or the registry audit failed. Review the report above."
+            exit "$audit_status"
+          fi
+
+  dependency-review:
+    name: Pull request dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Review newly introduced dependencies
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: low
+
+  secret-scan:
+    name: Gitleaks full-history secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan repository files and reachable Git history
+        run: |
+          docker run --rm \
+            -v "$PWD:/repo" \
+            -w /repo \
+            gitleaks/gitleaks:v8.30.1 \
+            git --redact --exit-code 1 --log-opts="--all" .
